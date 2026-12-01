@@ -143,7 +143,7 @@ requires-dist = [
     { name = "pytest", marker = "extra == 'test'", specifier = "==9.2.0" },
     { name = "pytest-cov", marker = "extra == 'local'", specifier = "==7.1.0" },
     { name = "pytest-django", marker = "extra == 'test'", specifier = "==4.14.0" },
-    { name = "pytest-django-autocheck", marker = "extra == 'test'", specifier = "==0.3.0" },
+    { name = "pytest-django-autocheck", marker = "extra == 'test'", specifier = "==0.4.0" },
     { name = "pytest-github-actions-annotate-failures", marker = "extra == 'test-ci'", specifier = "==0.4.2" },
     { name = "redis", extras = ["hiredis"], marker = "extra == 'production'", specifier = "==8.2.0" },
     { name = "sentry-sdk", specifier = "==3.0.1" },
@@ -1252,7 +1252,7 @@ wheels = [
 
 [[package]]
 name = "pytest-django-autocheck"
-version = "0.3.0"
+version = "0.4.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
@@ -1260,9 +1260,9 @@ dependencies = [
     { name = "pytest" },
     { name = "pytest-django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ac/9a/26aaf5405ead97a4016d639b11c798ab7a69857b09115c5dea32295f6463/pytest_django_autocheck-0.3.0.tar.gz", hash = "sha256:293f7f0ff70cb49958faeae66f08567f5167d228456f7e650b17f33808f18f9e", size = 58587, upload-time = "2026-08-29T23:24:11.599Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/68/a8/4806273b036c58434936b8f0082681519ef522ea5682edbe6d5a9a73e32a/pytest_django_autocheck-0.4.0.tar.gz", hash = "sha256:8719fff2131b437d1da6ef070b176f3a46a70643115b65a11a5736bcd8036d91", size = 55057, upload-time = "2026-11-28T22:43:31.692Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d9/d2/9701f4cbe6c68737910cb326313671447ff497f0c6b4ec61ed5b145ec605/pytest_django_autocheck-0.3.0-py3-none-any.whl", hash = "sha256:fd5d389d03f2f3a496183c239839de54423d5065d78139e0490ba2810cc12afc", size = 48266, upload-time = "2026-08-29T23:24:10.359Z" },
+    { url = "https://files.pythonhosted.org/packages/c9/dc/53ac46e253fa23abc8d05a0d3fa1fb60bec9073783b5b0d4ac1696728a44/pytest_django_autocheck-0.4.0-py3-none-any.whl", hash = "sha256:dc12b6af22edaf321f7ac31bca84d46cff55cfb90b64cb19f12cfe81f3eb628e", size = 56523, upload-time = "2026-11-28T22:43:30.493Z" },
 ]
 
 [[package]]
