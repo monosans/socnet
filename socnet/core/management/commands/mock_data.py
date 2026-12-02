@@ -1,4 +1,3 @@
-# ruff: noqa: PLC0415
 from __future__ import annotations
 
 import random
@@ -8,6 +7,13 @@ from typing import TYPE_CHECKING, override
 
 from django.core.management.base import BaseCommand
 from django.db import transaction
+
+from socnet.blog.models import Comment, Post
+from socnet.messenger.models import Message
+from socnet.users.models import User
+lazy from tests.blog.factories import CommentFactory, PostFactory
+lazy from tests.messenger.factories import MessageFactory
+lazy from tests.users.factories import UserFactory
 
 if TYPE_CHECKING:
     from typing import Any
@@ -37,13 +43,6 @@ class Command(BaseCommand):
         post_likes_count: int = options["post_likes"]
         comment_likes_count: int = options["comment_likes"]
         purge: bool = options["purge"]
-
-        from socnet.blog.models import Comment, Post
-        from socnet.messenger.models import Message
-        from socnet.users.models import User
-        from tests.blog.factories import CommentFactory, PostFactory
-        from tests.messenger.factories import MessageFactory
-        from tests.users.factories import UserFactory
 
         with transaction.atomic():
             if purge:
