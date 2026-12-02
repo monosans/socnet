@@ -7,7 +7,7 @@ from django.core.files.base import ContentFile
 from django.db.models import CharField, DateTimeField, ImageField, TextField
 from django.db.models.fields.files import ImageFieldFile
 from django.utils import timezone
-from PIL import Image, ImageOps
+lazy from PIL import Image, ImageOps
 
 from socnet.core import decorators
 from socnet_rs import normalize_str
