@@ -20,7 +20,7 @@ dependencies = [
   "orjson==3.13.0",
   "pillow==13.0.0",
   "psycopg[pool]==3.3.9",
-  "sentry-sdk==3.0.1",
+  "sentry-sdk==3.0.2",
   "socnet-rs",
   "uvloop==0.23.0; implementation_name=='cpython' and (sys_platform=='darwin' or sys_platform=='linux')",
 ]
