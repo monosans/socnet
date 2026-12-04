@@ -40,7 +40,9 @@ async function handler(e: Event): Promise<void> {
   btn.classList.toggle("btn-primary");
   btn.classList.toggle("btn-outline-primary");
   btn.dataset["isSubscribed"] = isSubscribe ? "y" : "n";
-  [btn.textContent, btn.dataset["textToggle"]] = [requiredData(btn, "textToggle"), btn.textContent];
+  const toggledText = requiredData(btn, "textToggle");
+  btn.dataset["textToggle"] = btn.textContent;
+  btn.textContent = toggledText;
 
   btn.disabled = false;
 }
