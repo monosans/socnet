@@ -130,7 +130,7 @@ STATICFILES_DIRS = [str(APPS_DIR / "static" / "public")]
 
 MEDIA_URL = "media/"
 
-TEMPLATES = [
+TEMPLATES: list[dict[str, Any]] = [
     {
         "BACKEND": "django.template.backends.django.DjangoTemplates",
         "DIRS": [str(APPS_DIR / "templates")],

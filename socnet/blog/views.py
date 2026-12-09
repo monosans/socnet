@@ -30,10 +30,9 @@ if TYPE_CHECKING:
     from socnet.core.types import AuthedRequest, HttpRequest
 
 
-class _BasePostUpdateView[
-    TModel: models.Post | models.Comment,
-    TModelForm: forms.PostForm | forms.CommentForm,
-](LoginRequiredMixin, UpdateView[TModel, TModelForm]):
+class _BasePostUpdateView[TModel: models.Post | models.Comment](
+    LoginRequiredMixin, UpdateView[TModel, forms.MarkdownContentModelForm[TModel]]
+):
     @override
     def get_object(self, queryset: QuerySet[TModel] | None = None) -> TModel:
         obj = super().get_object(queryset)
@@ -42,8 +41,8 @@ class _BasePostUpdateView[
         return obj
 
     @override
-    def form_valid(self, form: TModelForm) -> HttpResponse:
-        self.object = form.save(commit=False)  # type: ignore[assignment]
+    def form_valid(self, form: forms.MarkdownContentModelForm[TModel]) -> HttpResponse:
+        self.object = form.save(commit=False)
         update_fields = (
             (*form.Meta.fields, "date_updated") if form.content_has_changed else form.Meta.fields
         )
@@ -52,7 +51,7 @@ class _BasePostUpdateView[
         return HttpResponseRedirect(self.get_success_url())
 
 
-class PostUpdateView(_BasePostUpdateView[models.Post, forms.PostForm]):
+class PostUpdateView(_BasePostUpdateView[models.Post]):
     model = models.Post
     form_class = forms.PostForm
     template_name = "blog/post_update.html"
@@ -62,7 +61,7 @@ class PostUpdateView(_BasePostUpdateView[models.Post, forms.PostForm]):
         return super().get_queryset().only("author_id", *self.form_class.Meta.fields)
 
 
-class CommentUpdateView(_BasePostUpdateView[models.Comment, forms.CommentForm]):
+class CommentUpdateView(_BasePostUpdateView[models.Comment]):
     model = models.Comment
     form_class = forms.CommentForm
     template_name = "blog/comment_update.html"
@@ -73,12 +72,13 @@ class CommentUpdateView(_BasePostUpdateView[models.Comment, forms.CommentForm]):
 
 
 class PostCreateView(LoginRequiredMixin, CreateView[models.Post, forms.PostForm]):
+    request: AuthedRequest
     form_class = forms.PostForm
     template_name = "blog/post_create.html"
 
     @override
     def form_valid(self, form: forms.PostForm) -> HttpResponse:
-        form.instance.author = self.request.user  # type: ignore[assignment]
+        form.instance.author = self.request.user
         return super().form_valid(form)
 
 

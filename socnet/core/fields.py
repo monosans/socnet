@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import date, datetime
 from io import BytesIO
-from typing import TYPE_CHECKING, override
+from typing import TYPE_CHECKING, Any, TypeVar, overload, override
 
 from django.core.files.base import ContentFile
 from django.db.models import CharField, DateTimeField, ImageField, TextField
@@ -10,30 +10,38 @@ from django.db.models.fields.files import ImageFieldFile
 from django.utils import timezone
 lazy from PIL import Image, ImageOps
 
-from socnet.core import decorators
 from socnet_rs import normalize_str
 
 if TYPE_CHECKING:
-    from typing import Any, Literal, Unpack
+    from collections.abc import Callable, Sequence
+    from typing import Literal, Unpack
 
     from _typeshed import StrPath
     from django.core.files.base import File
-    from django.db.models import Field, Model
-    from django.db.models.fields import FieldInitKwargs
-    from django.db.models.fields.files import _UploadToCallable
+    from django.core.files.storage import Storage
+    from django.db.models import Model
+    from django.db.models.expressions import Expression
+    from django.db.models.fields import NOT_PROVIDED, FieldInitKwargs
     from django_stubs_ext import StrOrPromise
 
+_ST_Char_contra = TypeVar("_ST_Char_contra", contravariant=True, default=str | int)
+_GT_Char_co = TypeVar("_GT_Char_co", covariant=True, default=str)
+_ST_Text_contra = TypeVar("_ST_Text_contra", contravariant=True, default=str)
+_GT_Text_co = TypeVar("_GT_Text_co", covariant=True, default=str)
+_ST_Image_contra = TypeVar("_ST_Image_contra", contravariant=True, default=Any)
+_GT_Image_co = TypeVar("_GT_Image_co", covariant=True, default=str)
 
-def create_normalized_str_field[T: Field[Any, Any]](field: type[T]) -> type[T]:
-    return type(
-        f"Normalized{field.__name__}",
-        (field,),
-        {"clean": decorators.process_returned_value(normalize_str)(field.clean)},
-    )
+
+class NormalizedCharField(CharField[_ST_Char_contra, _GT_Char_co]):
+    @override
+    def clean(self, value: Any, model_instance: Model | None) -> str:
+        return normalize_str(super().clean(value, model_instance))
 
 
-NormalizedCharField = create_normalized_str_field(CharField)
-NormalizedTextField = create_normalized_str_field(TextField)
+class NormalizedTextField(TextField[_ST_Text_contra, _GT_Text_co]):
+    @override
+    def clean(self, value: Any, model_instance: Model | None) -> str:
+        return normalize_str(super().clean(value, model_instance))
 
 
 class NullAutoNowDateTimeField(DateTimeField[str | datetime | date | None, datetime | None]):
@@ -48,13 +56,15 @@ class NullAutoNowDateTimeField(DateTimeField[str | datetime | date | None, datet
         super().__init__(verbose_name, auto_now=auto_now, null=null, **kwargs)
 
     @override
-    def pre_save(self, model_instance: Model, add: bool) -> Any:
+    def pre_save(self, model_instance: Model, add: bool) -> datetime | None:
         value = None if add else timezone.now()
         setattr(model_instance, self.attname, value)
         return value
 
 
 class WebpImageFieldFile(ImageFieldFile):
+    field: WebpImageField
+
     @override
     def save(self, name: str, content: File[bytes], save: bool = True) -> None:
         if content.file is None:
@@ -63,7 +73,7 @@ class WebpImageFieldFile(ImageFieldFile):
         content.file.seek(0)
         image = ImageOps.exif_transpose(Image.open(content.file))
 
-        if max_size := getattr(self.field, "max_size", None):
+        if max_size := self.field.max_size:
             image.thumbnail((max_size, max_size), Image.Resampling.LANCZOS)
 
         with BytesIO() as buffer:
@@ -74,16 +84,49 @@ class WebpImageFieldFile(ImageFieldFile):
         return super().save(name, webp_file, save)
 
 
-class WebpImageField(ImageField):
+class WebpImageField(ImageField[_ST_Image_contra, _GT_Image_co]):
     attr_class = WebpImageFieldFile
+    max_size: int | None
 
+    @overload
     def __init__(
         self,
         verbose_name: StrOrPromise | None = None,
+        name: str | None = None,
+        width_field: str | None = None,
+        height_field: str | None = None,
         *,
-        upload_to: StrPath | _UploadToCallable[Any] = "",
         max_size: int | None = None,
+        upload_to: StrPath | Callable[[Any, str], StrPath] = "",
+        storage: Storage | Callable[[], Storage] | None = None,
+        null: Literal[False] = False,
+        max_length: int | None = 100,
+        db_default: type[NOT_PROVIDED] | Expression | str = ...,
         **kwargs: Unpack[FieldInitKwargs],
-    ) -> None:
+    ) -> None: ...
+    @overload
+    def __init__(
+        self: WebpImageField[Any | None, str | None],
+        verbose_name: StrOrPromise | None = None,
+        name: str | None = None,
+        width_field: str | None = None,
+        height_field: str | None = None,
+        *,
+        max_size: int | None = None,
+        upload_to: StrPath | Callable[[Any, str], StrPath] = "",
+        storage: Storage | Callable[[], Storage] | None = None,
+        null: Literal[True],
+        max_length: int | None = 100,
+        db_default: type[NOT_PROVIDED] | Expression | str = ...,
+        **kwargs: Unpack[FieldInitKwargs],
+    ) -> None: ...
+    def __init__(self, *args: Any, max_size: int | None = None, **kwargs: Any) -> None:
         self.max_size = max_size
-        super().__init__(verbose_name, upload_to=upload_to, **kwargs)
+        super().__init__(*args, **kwargs)
+
+    @override
+    def deconstruct(self) -> tuple[str, str, Sequence[Any], dict[str, Any]]:
+        name, path, args, kwargs = super().deconstruct()
+        if self.max_size is not None:
+            kwargs["max_size"] = self.max_size
+        return name, path, args, kwargs
