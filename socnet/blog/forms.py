@@ -15,6 +15,7 @@ if TYPE_CHECKING:
 
 class MarkdownContentModelForm[T: MarkdownContentModel](forms.ModelForm[T]):
     class Meta:
+        fields: ClassVar[tuple[str, ...]]
         labels: ClassVar = {"content": ""}
         widgets: ClassVar = {"content": forms.Textarea({"rows": 2})}
 

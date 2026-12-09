@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 from django.db.models import Count, Prefetch, Q
 from django.shortcuts import get_object_or_404
@@ -31,10 +31,8 @@ def get_posts_preview_qs(
         ).select_related("author")
     ).annotate(Count("comments", distinct=True), Count("likers", distinct=True))
     if request.user.is_anonymous:
-        return cast("QuerySet[models.Post]", qs)
-    return cast(
-        "QuerySet[models.Post]", qs.annotate(is_liked=Q(pk__in=request.user.liked_posts.all()))
-    )
+        return qs
+    return qs.annotate(is_liked=Q(pk__in=request.user.liked_posts.all()))
 
 
 def get_subscriptions(username: str, field: str) -> User:

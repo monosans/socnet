@@ -11,9 +11,7 @@ MAILERS = {"default": {"BACKEND": "django.core.mail.backends.console.EmailBacken
 INSTALLED_APPS += ["debug_toolbar", "extra_checks"]
 MIDDLEWARE += ["debug_toolbar.middleware.DebugToolbarMiddleware"]
 
-TEMPLATES[0]["OPTIONS"]["string_if_invalid"] = (  # type: ignore[index]
-    "INVALID EXPRESSION: %s"
-)
+TEMPLATES[0]["OPTIONS"]["string_if_invalid"] = "INVALID EXPRESSION: %s"
 
 # https://django-debug-toolbar.readthedocs.io/en/latest/installation.html#configure-internal-ips
 INTERNAL_IPS = [
