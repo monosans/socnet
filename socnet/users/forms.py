@@ -34,7 +34,7 @@ class EditProfileForm(auth_forms.UserChangeForm[User]):
 
     class Meta(auth_forms.UserChangeForm.Meta):
         model = User
-        fields = (  # type: ignore[assignment]
+        fields = (
             "display_name",
             "username",
             "image",

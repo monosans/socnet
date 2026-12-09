@@ -8,18 +8,8 @@ from django.views.decorators.vary import vary_on_headers
 
 if TYPE_CHECKING:
     from collections.abc import Callable
-    from typing import Any
 
     from socnet.core.types import HttpRequest
-
-
-def copy_type_hints[**P, T](
-    _f: Callable[P, Any], /
-) -> Callable[[Callable[..., T]], Callable[P, T]]:
-    def wrapper(func: Callable[..., T]) -> Callable[P, T]:
-        return func
-
-    return wrapper
 
 
 def process_returned_value[**P, T, T2](
