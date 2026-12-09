@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from datetime import date, datetime
 from io import BytesIO
 from typing import TYPE_CHECKING, override
 
@@ -13,10 +14,14 @@ from socnet.core import decorators
 from socnet_rs import normalize_str
 
 if TYPE_CHECKING:
-    from typing import Any
+    from typing import Any, Literal, Unpack
 
+    from _typeshed import StrPath
     from django.core.files.base import File
     from django.db.models import Field, Model
+    from django.db.models.fields import FieldInitKwargs
+    from django.db.models.fields.files import _UploadToCallable
+    from django_stubs_ext import StrOrPromise
 
 
 def create_normalized_str_field[T: Field[Any, Any]](field: type[T]) -> type[T]:
@@ -31,13 +36,16 @@ NormalizedCharField = create_normalized_str_field(CharField)
 NormalizedTextField = create_normalized_str_field(TextField)
 
 
-class NullAutoNowDateTimeField[ST, GT](DateTimeField[ST, GT]):
-    @decorators.copy_type_hints(DateTimeField.__init__)
-    def __init__(self, **kwargs: Any) -> None:
-        kwargs["auto_now"] = True
-        kwargs["auto_now_add"] = False
-        kwargs["null"] = True
-        super().__init__(**kwargs)
+class NullAutoNowDateTimeField(DateTimeField[str | datetime | date | None, datetime | None]):
+    def __init__(
+        self,
+        verbose_name: StrOrPromise | None = None,
+        *,
+        auto_now: Literal[True] = True,
+        null: Literal[True] = True,
+        **kwargs: Unpack[FieldInitKwargs],
+    ) -> None:
+        super().__init__(verbose_name, auto_now=auto_now, null=null, **kwargs)
 
     @override
     def pre_save(self, model_instance: Model, add: bool) -> Any:
@@ -69,7 +77,13 @@ class WebpImageFieldFile(ImageFieldFile):
 class WebpImageField(ImageField):
     attr_class = WebpImageFieldFile
 
-    @decorators.copy_type_hints(ImageField.__init__)
-    def __init__(self, *args: Any, max_size: int | None = None, **kwargs: Any) -> None:
+    def __init__(
+        self,
+        verbose_name: StrOrPromise | None = None,
+        *,
+        upload_to: StrPath | _UploadToCallable[Any] = "",
+        max_size: int | None = None,
+        **kwargs: Unpack[FieldInitKwargs],
+    ) -> None:
         self.max_size = max_size
-        super().__init__(*args, **kwargs)
+        super().__init__(verbose_name, upload_to=upload_to, **kwargs)
