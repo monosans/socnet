@@ -47,7 +47,7 @@ optional-dependencies.test = [
 ]
 optional-dependencies.test-ci = [
   "app[test]",
-  "pytest-github-actions-annotate-failures==0.4.2",
+  "pytest-github-actions-annotate-failures==0.4.3",
 ]
 
 [dependency-groups]
