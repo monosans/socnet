@@ -24,7 +24,7 @@
     "@types/node": "26.6.11",
     "esbuild": "0.28.2",
     "oxfmt": "0.81.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "stylelint": "18.2.0",
     "stylelint-config-recess-order": "7.10.2",
