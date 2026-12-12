@@ -22,7 +22,7 @@ dependencies = [
   "psycopg[pool]==3.3.10",
   "sentry-sdk==3.0.2",
   "socnet-rs",
-  "uvloop==0.23.0; implementation_name=='cpython' and (sys_platform=='darwin' or sys_platform=='linux')",
+  "uvloop==0.24.0; implementation_name=='cpython' and (sys_platform=='darwin' or sys_platform=='linux')",
 ]
 optional-dependencies.local = [
   "app[test]",
