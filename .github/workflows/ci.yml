@@ -8,6 +8,8 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
 permissions: {}
+env:
+  CARGO_TERM_COLOR: always
 jobs:
   check:
     if: ${{ always() && github.event_name == 'pull_request' }}
@@ -26,29 +28,35 @@ jobs:
           jobs: ${{ toJSON(needs) }}
   cargo-test:
     runs-on: ubuntu-26.04
+    env:
+      CARGO_BUILD_WARNINGS: deny
+      # Smaller and faster test builds. Backtraces still name the functions.
+      CARGO_PROFILE_DEV_DEBUG: 0
+      RUST_BACKTRACE: short
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2
+      - run: rustup toolchain install beta --profile minimal --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          toolchain: beta
-          rust-src-dir: socnet_rs
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: socnet_rs
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo +beta test --locked
         working-directory: ./socnet_rs
   clippy:
     runs-on: ubuntu-26.04
+    env:
+      CARGO_BUILD_WARNINGS: deny
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2
+      - run: rustup toolchain install beta --profile minimal --component clippy --no-self-update
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
-          toolchain: beta
-          components: clippy
-          rust-src-dir: socnet_rs
-          cache-save-if: ${{ github.ref == 'refs/heads/main' }}
+          workspaces: socnet_rs
+          save-if: ${{ github.ref == 'refs/heads/main' }}
       - run: cargo +beta clippy --all-targets --
         working-directory: ./socnet_rs
   frontend:
@@ -131,10 +139,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions-rust-lang/setup-rust-toolchain@a188e68d0fd2bd36ad51dccb2b07ba6e75105f30 # v2
-        with:
-          toolchain: nightly
-          components: rustfmt
-          cache: false
+      # A nightly can ship without rustfmt; then take the newest one that has it.
+      - run: rustup toolchain install nightly --profile minimal --component rustfmt --allow-downgrade --no-self-update
       - run: cargo +nightly fmt --check
         working-directory: ./socnet_rs
