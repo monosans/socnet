@@ -17,9 +17,7 @@ async function formatDates(parentNode: ParentNode): Promise<void> {
     if (el.textContent !== relativeDt) {
       el.textContent = relativeDt;
     }
-    if (!el.title) {
-      el.title = dt.toLocaleString(DateTime.DATETIME_FULL);
-    }
+    el.title ||= dt.toLocaleString(DateTime.DATETIME_FULL);
   }
 }
 
