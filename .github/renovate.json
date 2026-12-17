@@ -125,10 +125,9 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "A newer commit of the PGO training data changes little, and CI builds the production stage that trains on it, so it comes once a month and merges itself",
+      "description": "socnet_rs trains on the newest commit of its PGO sources, and the PR merges itself once CI has built the production stage that trains on it",
       "matchDepTypes": ["pgo"],
       "groupName": "PGO training data",
-      "schedule": ["* 0-3 1 * *"],
       "automerge": true
     }
   ],
