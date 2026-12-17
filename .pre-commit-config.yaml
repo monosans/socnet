@@ -46,7 +46,7 @@ repos:
         args:
           - --no-error-on-unmatched-pattern
         additional_dependencies:
-          - oxfmt@0.82.0
+          - oxfmt@0.83.0
   - repo: https://github.com/adamchainz/django-upgrade
     rev: 5ccd385680292c5e5b10bedf0a3e509b5e6e9da8 # frozen: 1.33.0
     hooks:
