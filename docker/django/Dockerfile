@@ -84,6 +84,34 @@ RUN --mount=from=ghcr.io/astral-sh/uv,source=/uv,target=/bin/uv \
   uv sync --extra="${EXTRA}" --no-dev --no-install-project --locked
 
 
+# Profile-guided optimization: an instrumented socnet_rs renders the Rust book
+# and the Russian translations and records which code is hot, then it's
+# compiled again with that profile.
+FROM python-builder AS python-builder-production
+
+ARG EXTRA
+
+RUN rustup component add llvm-tools
+
+ADD --link https://github.com/rust-lang/book.git#c976903459e37407cfa6964530ea3469957b3549:src /tmp/pgo/book
+
+RUN --mount=from=ghcr.io/astral-sh/uv,source=/uv,target=/bin/uv \
+  --mount=type=cache,target=/app/socnet_rs/target,sharing=locked \
+  --mount=type=cache,target=/root/.cache/uv,sharing=locked \
+  --mount=type=cache,target=/root/.cargo/registry,sharing=locked \
+  --mount=source=pyproject.toml,target=pyproject.toml \
+  --mount=source=uv.lock,target=uv.lock \
+  --mount=source=docker/django/pgo_train.py,target=/tmp/pgo_train.py \
+  --mount=source=locale/ru/LC_MESSAGES/django.po,target=/tmp/django.po \
+  build() { \
+    RUSTFLAGS="$1" uv sync --extra="${EXTRA}" --no-dev --no-install-project --locked --reinstall-package socnet-rs; \
+  } \
+  && build -Cprofile-generate=/tmp/pgo/raw \
+  && .venv/bin/python /tmp/pgo_train.py /tmp/pgo/book /tmp/django.po \
+  && "$(rustc --print sysroot)"/lib/rustlib/*/bin/llvm-profdata merge --output /tmp/pgo/socnet_rs.profdata /tmp/pgo/raw \
+  && build -Cprofile-use=/tmp/pgo/socnet_rs.profdata
+
+
 FROM python-base AS python-ci
 
 ENV DJANGO_SETTINGS_MODULE=config.settings.test
@@ -143,7 +171,7 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
   && mkdir -p /var/www/django/static /var/www/django/media \
   && chown 1000:1000 /var/www/django/static /var/www/django/media
 
-COPY --from=python-builder --chown=1000:1000 --link /app/.venv /app/.venv
+COPY --from=python-builder-production --chown=1000:1000 --link /app/.venv /app/.venv
 COPY --from=node-build --chown=1000:1000 --link /app/socnet/static/public/ /app/socnet/static/public/
 
 ENV PATH="/app/.venv/bin:$PATH"

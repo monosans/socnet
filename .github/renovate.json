@@ -46,6 +46,18 @@
       "depNameTemplate": "django",
       "datasourceTemplate": "pypi",
       "extractVersionTemplate": "^(?<version>\\d+\\.\\d+)(?:\\.\\d+)?$"
+    },
+    {
+      "customType": "regex",
+      "description": "The Rust book that the production build of socnet_rs trains on, pinned to a commit of main",
+      "managerFilePatterns": ["/^docker/django/Dockerfile$/"],
+      "matchStrings": [
+        "ADD --link https://github\\.com/(?<depName>[\\w.-]+/[\\w.-]+)\\.git#(?<currentDigest>[0-9a-f]{40}):"
+      ],
+      "currentValueTemplate": "main",
+      "packageNameTemplate": "https://github.com/{{{depName}}}",
+      "datasourceTemplate": "git-refs",
+      "depTypeTemplate": "pgo"
     }
   ],
   "dependencyDashboard": { "enabled": false },
@@ -106,6 +118,18 @@
       "groupName": "python",
       "automerge": false,
       "minimumReleaseAge": null
+    },
+    {
+      "description": "git-refs gives a commit no release timestamp, so a cooldown would hold back every new commit of a git dependency (the PGO training data) forever",
+      "matchDatasources": ["git-refs"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "A newer commit of the PGO training data changes little, and CI builds the production stage that trains on it, so it comes once a month and merges itself",
+      "matchDepTypes": ["pgo"],
+      "groupName": "PGO training data",
+      "schedule": ["* 0-3 1 * *"],
+      "automerge": true
     }
   ],
   "pre-commit": { "enabled": true },
