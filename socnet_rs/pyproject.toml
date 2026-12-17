@@ -13,5 +13,7 @@ cache-keys = [
   { file = "src/**/*.rs" },
   { file = "Cargo.toml" },
   { file = "Cargo.lock" },
+  # The production image builds it with profile-guided optimization.
+  { env = "RUSTFLAGS" },
 ]
 exclude-newer = "3 days"
