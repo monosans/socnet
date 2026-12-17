@@ -125,7 +125,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "A newer commit of the PGO training data changes little, and each update rebuilds the production image, so it comes once a month and merges itself",
+      "description": "A newer commit of the PGO training data changes little, and CI builds the production stage that trains on it, so it comes once a month and merges itself",
       "matchDepTypes": ["pgo"],
       "groupName": "PGO training data",
       "schedule": ["* 0-3 1 * *"],
