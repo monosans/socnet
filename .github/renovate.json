@@ -120,7 +120,7 @@
       "minimumReleaseAge": null
     },
     {
-      "description": "git-refs gives a commit no release timestamp, so a cooldown would hold back every new commit of a git dependency (the PGO training data) forever",
+      "description": "git-refs gives a commit no release timestamp, so a cooldown would hold back every new commit of a git dependency (mimalloc, the PGO training data) forever",
       "matchDatasources": ["git-refs"],
       "minimumReleaseAge": null
     },
