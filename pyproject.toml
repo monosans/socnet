@@ -36,7 +36,7 @@ optional-dependencies.local = [
 ]
 optional-dependencies.production = [
   "psycopg[c]==3.3.10",
-  "redis[hiredis]==8.2.0",
+  "redis[hiredis]==8.2.1",
 ]
 optional-dependencies.test = [
   "factory-boy==3.3.3",
