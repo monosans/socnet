@@ -93,7 +93,7 @@ ARG EXTRA
 
 RUN rustup component add llvm-tools
 
-ADD --link https://github.com/rust-lang/book.git#c976903459e37407cfa6964530ea3469957b3549:src /tmp/pgo/book
+ADD --link https://github.com/rust-lang/book.git#0dc9b6b273e51160f839868c1b8287a4e4221cec:src /tmp/pgo/book
 
 RUN --mount=from=ghcr.io/astral-sh/uv,source=/uv,target=/bin/uv \
   --mount=type=cache,target=/app/socnet_rs/target,sharing=locked \
