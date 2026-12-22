@@ -27,7 +27,7 @@ dependencies = [
 optional-dependencies.local = [
   "app[test]",
   "covdefaults==2.3",
-  "debugpy==1.8.22",
+  "debugpy==1.8.23",
   "django-coverage-plugin==3.2.2",
   "django-debug-toolbar==9.0.0",
   "django-extra-checks==0.17.0",
