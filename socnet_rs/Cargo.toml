@@ -10,14 +10,11 @@ name = "socnet_rs"
 [dependencies]
 ammonia = "=4.2.6"
 compact_str = "=0.10.0"
-# Microsoft keeps these bindings in the mimalloc repository and doesn't publish
-# them on crates.io. main3, the default branch Renovate follows, is stable v3.
 # A library that Python loads at run time needs the local-dynamic TLS model.
 # Transparent huge pages made up most of mimalloc's memory cost. no_thp turns
 # them off for the whole worker process (prctl), which is ours alone.
 mimalloc = {
-  git = "https://github.com/microsoft/mimalloc",
-  rev = "2ee7ccfd8929cb22178d678b9855fdf1b10327b0",
+  version = "=3.7.3",
   features = [
     "local_dynamic_tls",
     "no_thp",
