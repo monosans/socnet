@@ -17,7 +17,7 @@ compact_str = "=0.10.0"
 # them off for the whole worker process (prctl), which is ours alone.
 mimalloc = {
   git = "https://github.com/microsoft/mimalloc",
-  rev = "a959ed113802407dfc01bc6a53a5a60fc6ec6f54",
+  rev = "2ee7ccfd8929cb22178d678b9855fdf1b10327b0",
   features = [
     "local_dynamic_tls",
     "no_thp",
