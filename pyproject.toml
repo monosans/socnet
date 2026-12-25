@@ -70,6 +70,7 @@ typecheck = [
 
 [tool.uv]
 exclude-newer = "3 days"
+exclude-newer-package = { djlint = false }
 package = false
 
 [tool.uv.sources]
