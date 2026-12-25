@@ -62,7 +62,7 @@ repos:
           - --fix
       - id: ruff-format
   - repo: https://github.com/djlint/djLint
-    rev: 83bf7c4c28c4cb9d99d063fbbb5e337f033f8db6 # frozen: v1.54.9
+    rev: 9ade6b4f2686961fbf45919ca40e8937f4d270b1 # frozen: v1.54.10
     hooks:
       - id: djlint-reformat
       - id: djlint
