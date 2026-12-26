@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 name = "socnet_rs"
 
 [dependencies]
-ammonia = "=4.2.6"
+ammonia = "=4.2.7"
 compact_str = "=0.10.0"
 # Microsoft keeps these bindings in the mimalloc repository and doesn't publish
 # them on crates.io. main3, the default branch Renovate follows, is stable v3.
