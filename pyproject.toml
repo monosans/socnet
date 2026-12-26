@@ -52,7 +52,7 @@ optional-dependencies.test-ci = [
 
 [dependency-groups]
 dev = [
-  "djlint==1.54.16",
+  "djlint==1.54.17",
   "ruff==0.17.8",
   { include-group = "typecheck" },
 ]
