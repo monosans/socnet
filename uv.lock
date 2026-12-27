@@ -931,14 +931,14 @@ wheels = [
 
 [[package]]
 name = "model-bakery"
-version = "1.25.1"
+version = "1.26.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "django" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/27/e1/ba1654f0aeb53b58361b6cade8903ebb1dae8fcae2a2d3d43ccfcad11928/model_bakery-1.25.1.tar.gz", hash = "sha256:7bc5a94e5383bc3854a144362fe8e4237d33fd24fde0f935ab5a02c0f65358c9", size = 31774, upload-time = "2026-12-12T09:55:14.96Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/50/32/3ddb7c7ce694924e59c38eed1f2931625ced360f44d5897e45c54caf4e4b/model_bakery-1.26.0.tar.gz", hash = "sha256:945d1776d1f687caa2255fd230ae7ff3ff629764e7cf6f2a14612af28fb5a695", size = 31728, upload-time = "2026-12-24T11:54:24.543Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/c7/0e/5b986161b942b696a137fd54f9fc3cc687c69c8978e2f36b8df90de3dc12/model_bakery-1.25.1-py3-none-any.whl", hash = "sha256:1476c1b0228e54b3ed008fa90753b2d75088935021a0f78b0a5f84f7714ee72e", size = 33200, upload-time = "2026-12-12T09:55:13.727Z" },
+    { url = "https://files.pythonhosted.org/packages/0b/5b/c47c92e14e5b65d30271c8040e00bcdb80cdc0c1c6cfdb61627b738b5ddf/model_bakery-1.26.0-py3-none-any.whl", hash = "sha256:cf9592eb4375735d06b506fe2bf7d97b63500bcce91797661162ae68e29272e4", size = 33139, upload-time = "2026-12-24T11:54:23.422Z" },
 ]
 
 [[package]]
