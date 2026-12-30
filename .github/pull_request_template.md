@@ -9,6 +9,9 @@ docker compose run --rm django pytest
 uv run --group typecheck --no-group dev --locked mypy .
 npx oxlint
 cd socnet_rs && cargo +nightly fmt --check && cargo +beta clippy --all-targets --
+
+CodeRabbit reviews the pull request a few minutes after you open it. Fix or
+answer each of its findings: AGENTS.md says how.
 -->
 
 ## Summary
