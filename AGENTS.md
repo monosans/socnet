@@ -15,7 +15,7 @@ cd socnet_rs && cargo +nightly fmt --check && cargo +beta clippy --all-targets &
 uvx prek run --all-files
 ```
 
-The tests use the Rust extension and the Python packages built into the image. After a change in `socnet_rs/` or in the dependencies, run `docker compose build django` first.
+The tests use the Rust extension and the Python packages built into the image. After a change in `socnet_rs/` or in the dependencies, run the `docker compose build` line from `README.md` again first. Without its `UID` and `GID`, the container may lose write access to your checkout.
 
 ## Conventions
 
