@@ -65,7 +65,8 @@ repos:
     rev: c7d3be6a51f54cd4cf69a64cb04b9b0d584b8302 # frozen: v1.55.6
     hooks:
       - id: djlint-reformat
-      - id: djlint
+        args:
+          - --lint
   - repo: https://github.com/zizmorcore/zizmor-pre-commit
     rev: c7d31dc612dffdd4d3b2f2b88b9660d3ab057ee8 # frozen: v1.33.1
     hooks:
