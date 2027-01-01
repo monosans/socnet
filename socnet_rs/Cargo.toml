@@ -8,7 +8,7 @@ crate-type = ["cdylib"]
 name = "socnet_rs"
 
 [dependencies]
-ammonia = "=4.2.7"
+ammonia = "=4.2.8"
 compact_str = "=0.10.0"
 # A library that Python loads at run time needs the local-dynamic TLS model.
 # Transparent huge pages made up most of mimalloc's memory cost. no_thp turns
