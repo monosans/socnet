@@ -6,7 +6,6 @@ from typing import TYPE_CHECKING, override
 from channels.db import database_sync_to_async
 from channels.generic.websocket import AsyncJsonWebsocketConsumer
 from django.core.exceptions import ValidationError
-lazy import orjson
 
 from socnet.core.utils import dt_to_epoch
 from socnet.messenger import models
@@ -81,16 +80,6 @@ class ChatConsumer(AsyncJsonWebsocketConsumer):
             "sender": sender.username,
         }
         await self.channel_layer.group_send(self.group, msg)
-
-    @classmethod
-    @override
-    async def decode_json(cls, text_data: Any) -> Any:
-        return orjson.loads(text_data)
-
-    @classmethod
-    @override
-    async def encode_json(cls, content: Any) -> str:
-        return orjson.dumps(content).decode()
 
     async def chat_message(self, event: ChatMessageEvent) -> None:
         content = {k: v for k, v in event.items() if k != "type"}
