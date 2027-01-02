@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+import json
 import logging
 from typing import TYPE_CHECKING
 
-import orjson
 import pytest
 from asgiref.sync import async_to_sync
 from asgiref.testing import ApplicationCommunicator
@@ -39,12 +39,12 @@ class Communicator(ApplicationCommunicator):
         return bool(response["type"] == "websocket.accept")
 
     async def send_json(self, data: dict[str, Any]) -> None:
-        await self.send_input({"type": "websocket.receive", "text": orjson.dumps(data).decode()})
+        await self.send_input({"type": "websocket.receive", "text": json.dumps(data)})
 
     async def receive_json(self) -> Any:
         response = await self.receive_output()
         assert response["type"] == "websocket.send"
-        return orjson.loads(response["text"])
+        return json.loads(response["text"])
 
     async def disconnect(self) -> None:
         await self.send_input({"type": "websocket.disconnect", "code": 1000})
